@@ -1,0 +1,89 @@
+name: Build and deploy to itch.io
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: 4.7.2
+  GODOT_RELEASE: stable
+
+jobs:
+  build:
+    name: Export web build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cache Godot and export templates
+        id: godot-cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-${{ env.GODOT_RELEASE }}-web
+
+      - name: Download Godot and web export templates
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          tag="${GODOT_VERSION}-${GODOT_RELEASE}"
+          base="https://github.com/godotengine/godot/releases/download/${tag}"
+          templates="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.${GODOT_RELEASE}"
+          mkdir -p "$HOME/godot" "$templates"
+
+          curl -fsSL -o godot.zip "${base}/Godot_v${tag}_linux.x86_64.zip"
+          unzip -q godot.zip -d "$HOME/godot"
+          mv "$HOME/godot/Godot_v${tag}_linux.x86_64" "$HOME/godot/godot"
+
+          curl -fsSL -o templates.tpz "${base}/Godot_v${tag}_export_templates.tpz"
+          unzip -q -j templates.tpz 'templates/web_*' 'templates/version.txt' -d "$templates"
+          rm godot.zip templates.tpz
+
+      - name: Export
+        run: |
+          mkdir -p build/web
+          "$HOME/godot/godot" --headless --verbose --import
+          "$HOME/godot/godot" --headless --verbose --export-release "Web" build/web/index.html
+          test -f build/web/index.html
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: web
+          path: build/web
+          if-no-files-found: error
+
+  deploy:
+    name: Push to itch.io
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.ITCH_USER != '' && vars.ITCH_GAME != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: web
+          path: build/web
+
+      - name: Install butler
+        run: |
+          curl -fsSL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip -d "$HOME/butler"
+          chmod +x "$HOME/butler/butler"
+          "$HOME/butler/butler" -V
+
+      - name: Push web build
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+          ITCH_TARGET: ${{ vars.ITCH_USER }}/${{ vars.ITCH_GAME }}
+        run: |
+          "$HOME/butler/butler" push build/web "${ITCH_TARGET}:web" \
+            --userversion "$(date -u +%Y.%m.%d)-${GITHUB_SHA::7}"
