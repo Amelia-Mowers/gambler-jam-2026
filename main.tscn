@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cjpgrtf0sp5es"]
+
+[ext_resource type="PackedScene" uid="uid://b1goke7ynh554" path="res://balloon/balloon.tscn" id="1_0xm2m"]
+[ext_resource type="Resource" uid="uid://dn7m2hfgdykdg" path="res://game-dialog.dialogue" id="2_h2yge"]
+
+[sub_resource type="Environment" id="Environment_0xm2m"]
+
+[node name="Node3D" type="Node3D" unique_id=611634184]
+
+[node name="ExampleBalloon" parent="." unique_id=38036521 instance=ExtResource("1_0xm2m")]
+dialogue_resource = ExtResource("2_h2yge")
+start_from_cue = "start"
+auto_start = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1957942783]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1798730906]
+transform = Transform3D(0.70710677, -0.1830127, 0.68301266, 0, 0.9659258, 0.25881904, -0.70710677, -0.1830127, 0.68301266, 1.5, 1, 1.5)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1124349143]
+environment = SubResource("Environment_0xm2m")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1762028113]
+transform = Transform3D(1, 0, 0, 0, 0.9527684, 0.3036977, 0, -0.3036977, 0.9527684, -0.46472985, 1.4400984, 1.9549437)
