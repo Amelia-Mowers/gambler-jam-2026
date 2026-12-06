@@ -1,17 +1,26 @@
 ~ start
-Nathan: [[Hi|Hello|Howdy]], this is some dialogue.
-Nathan: Here are some choices.
+~ cube
+$> main.move_location("square_test")
+Narrator: Here is a cube.
 - First one
-	Nathan: You picked the first one.
+	Narrator: You picked the first one.
 - Check Test
 	if main.check()
-		Nathan: Yay! You succeeded
+		Narrator: Yay! You succeeded
 	else
-		Nathan: Boo, you failed
+		Narrator: Boo, you failed
 - [if false /] Test disabled 
 - [if false /] Test disabled and hidden [#hide_if=true]
 - Move to Cylinder 
-	$> main.move_location("cylinder_test")
+	=> cylinder
+=> cube
+
+~ cylinder
+$> main.move_location("cylinder_test")
+Narrator: Here is a cylinder.
 - Move to Cube 
-	$> main.move_location("square_test")
-=> start
+	=> cube
+=> cylinder
+
+
+
