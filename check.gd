@@ -16,7 +16,7 @@ func _enter_tree() -> void:
 func start():
 	rolls = 2
 	roll_button.text = "Roll: " + str(rolls)
-	roll_button.show()
+	#roll_button.show()
 	hand.roll(3)
 	kept.clear()
 
@@ -38,7 +38,7 @@ func _on_pass_button_pressed() -> void:
 	for i in total_arr:
 		total += i
 	
-	if total == 11:
+	if total >= 11:
 		check_finished.emit(true)
 	else:
 		check_finished.emit(false)

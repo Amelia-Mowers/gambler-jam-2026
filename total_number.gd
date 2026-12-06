@@ -17,9 +17,7 @@ func _process(delta: float) -> void:
 	
 	text = str(running_total)
 	
-	if running_total < 11:
-		add_theme_color_override("font_color", Color.WHITE)
-	elif running_total == 11:
+	if running_total >= 11:
 		add_theme_color_override("font_color", Color.GOLD)
 	else:
 		add_theme_color_override("font_color", Color.RED)
