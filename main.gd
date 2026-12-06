@@ -14,12 +14,12 @@ func check() -> bool:
 	
 	return result
 
-func move_location(name: String):
-	if current_location == name:
+func move_location(id: String):
+	if current_location == id:
 		move_camera("start")
 		return
 		
-	var new_scene = load("res://locations/" + name + ".tscn").instantiate()
+	var new_scene = load("res://locations/" + id + ".tscn").instantiate()
 	
 	%DialogueBalloon.hide()
 	%Transition.fade_out_start()
@@ -29,7 +29,7 @@ func move_location(name: String):
 		n.queue_free()
 
 	%LocationContainer.add_child(new_scene)
-	current_location = name
+	current_location = id
 	
 	%Transition.fade_in_start()
 	await %Transition.fade_in_finished

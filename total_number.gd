@@ -7,7 +7,7 @@ func _enter_tree() -> void:
 	hand = get_node("../Hand")
 	kept = get_node("../Kept")
 	
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var running_total_arr = hand.get_selected() + kept.get_kept()
 	
 	var running_total = 0
