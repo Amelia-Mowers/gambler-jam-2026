@@ -10,6 +10,9 @@ Nathan: Here are some choices.
 		Nathan: Boo, you failed
 - [if false /] Test disabled 
 - [if false /] Test disabled and hidden [#hide_if=true]
-- End the conversation => END
+- Move to Cylinder 
+	$> main.move_location("cylinder_test")
+- Move to Cube 
+	$> main.move_location("square_test")
 Nathan: For more information see the online documentation.
 => start

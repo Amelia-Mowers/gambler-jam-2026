@@ -14,3 +14,11 @@ func check() -> bool:
 	check_node.hide()
 	
 	return result
+
+func move_location(name: String):
+	for n in %Location.get_children():
+		n.queue_free()
+	
+	var new_scene = load("res://locations/" + name + ".tscn").instantiate()
+	
+	%Location.add_child(new_scene)

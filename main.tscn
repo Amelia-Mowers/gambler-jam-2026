@@ -5,11 +5,21 @@
 [ext_resource type="Resource" uid="uid://dn7m2hfgdykdg" path="res://game-dialog.dialogue" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://duip7dbbvfswl" path="res://check.tscn" id="4_7mycd"]
 [ext_resource type="Script" uid="uid://cd3222nx3y3k5" path="res://addons/dialogue_manager/nodes/context/dialogue_state_context.gd" id="4_lquwl"]
-
-[sub_resource type="Environment" id="Environment_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://ctn8deulj0g71" path="res://locations/square_test.tscn" id="6_7mycd"]
 
 [node name="Node3D" type="Node3D" unique_id=611634184]
 script = ExtResource("1_1bvp3")
+
+[node name="Transition" type="CanvasLayer" parent="." unique_id=2112169476]
+
+[node name="ColorRect" type="ColorRect" parent="Transition" unique_id=2021989436]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
 
 [node name="DialogueBalloon" parent="." unique_id=38036521 instance=ExtResource("1_0xm2m")]
 dialogue_resource = ExtResource("2_h2yge")
@@ -19,19 +29,13 @@ auto_start = true
 [node name="Check" parent="." unique_id=772817857 instance=ExtResource("4_7mycd")]
 visible = false
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1957942783]
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1798730906]
-transform = Transform3D(0.70710677, -0.1830127, 0.68301266, 0, 0.9659258, 0.25881904, -0.70710677, -0.1830127, 0.68301266, 1.5, 1, 1.5)
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1124349143]
-environment = SubResource("Environment_0xm2m")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1762028113]
-transform = Transform3D(1, 0, 0, 0, 0.9527684, 0.3036977, 0, -0.3036977, 0.9527684, -0.46472985, 1.4400984, 1.9549437)
-
 [node name="DialogueStateContext" type="Node" parent="." unique_id=894281574 node_paths=PackedStringArray("target")]
 script = ExtResource("4_lquwl")
 alias = "main"
 target = NodePath("..")
 metadata/_custom_type_script = "uid://cd3222nx3y3k5"
+
+[node name="Location" type="Node3D" parent="." unique_id=2052582760]
+unique_name_in_owner = true
+
+[node name="SquareTest" parent="Location" unique_id=1681704568 instance=ExtResource("6_7mycd")]
