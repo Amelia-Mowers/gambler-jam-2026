@@ -6,6 +6,7 @@ func check() -> bool:
 	
 	dialogue_node.hide()
 	check_node.show()
+	check_node.start()
 	
 	var result = await check_node.check_finished
 	
