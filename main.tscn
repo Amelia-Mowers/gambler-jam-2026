@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://b1goke7ynh554" path="res://balloon/balloon.tscn" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://bw815jrh7b5he" path="res://main.gd" id="1_1bvp3"]
+[ext_resource type="Script" uid="uid://byr6jj40hwwbr" path="res://transition.gd" id="2_272bh"]
 [ext_resource type="Resource" uid="uid://dn7m2hfgdykdg" path="res://game-dialog.dialogue" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://duip7dbbvfswl" path="res://check.tscn" id="4_7mycd"]
 [ext_resource type="Script" uid="uid://cd3222nx3y3k5" path="res://addons/dialogue_manager/nodes/context/dialogue_state_context.gd" id="4_lquwl"]
@@ -11,8 +12,11 @@
 script = ExtResource("1_1bvp3")
 
 [node name="Transition" type="CanvasLayer" parent="." unique_id=2112169476]
+unique_name_in_owner = true
+script = ExtResource("2_272bh")
 
-[node name="ColorRect" type="ColorRect" parent="Transition" unique_id=2021989436]
+[node name="TransitionRect" type="ColorRect" parent="Transition" unique_id=2021989436]
+unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,11 +26,13 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="DialogueBalloon" parent="." unique_id=38036521 instance=ExtResource("1_0xm2m")]
+unique_name_in_owner = true
 dialogue_resource = ExtResource("2_h2yge")
 start_from_cue = "start"
 auto_start = true
 
 [node name="Check" parent="." unique_id=772817857 instance=ExtResource("4_7mycd")]
+unique_name_in_owner = true
 visible = false
 
 [node name="DialogueStateContext" type="Node" parent="." unique_id=894281574 node_paths=PackedStringArray("target")]

@@ -1,24 +1,30 @@
 extends Node3D
 
 func check() -> bool:
-	var dialogue_node = get_node("DialogueBalloon")
-	var check_node = get_node("Check")
+	%DialogueBalloon.hide()
+	%Check.show()
+	%Check.start()
 	
-	dialogue_node.hide()
-	check_node.show()
-	check_node.start()
+	var result = await %Check.check_finished
 	
-	var result = await check_node.check_finished
-	
-	dialogue_node.show()
-	check_node.hide()
+	%DialogueBalloon.show()
+	%Check.hide()
 	
 	return result
 
 func move_location(name: String):
+	var new_scene = load("res://locations/" + name + ".tscn").instantiate()
+	
+	%DialogueBalloon.hide()
+	%Transition.fade_out_start()
+	await %Transition.fade_out_finished
+	
 	for n in %Location.get_children():
 		n.queue_free()
 	
-	var new_scene = load("res://locations/" + name + ".tscn").instantiate()
-	
 	%Location.add_child(new_scene)
+	
+	%Transition.fade_in_start()
+	await %Transition.fade_in_finished
+	
+	%DialogueBalloon.show()

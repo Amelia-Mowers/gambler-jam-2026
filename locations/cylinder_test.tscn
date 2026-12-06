@@ -5,7 +5,7 @@
 [node name="SquareTest" type="Node3D" unique_id=1681704568]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1701258238]
-transform = Transform3D(0.7071068, -0.18301271, 0.6830127, 0, 0.9659259, 0.25881907, -0.7071068, -0.18301271, 0.6830127, 1.5, 1, 1.5)
+transform = Transform3D(-0.70710677, 0.1830127, -0.68301266, 0, 0.9659258, 0.25881904, 0.70710677, 0.1830127, -0.68301266, -1.5, 1, -1.5)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1563706330]
 environment = SubResource("Environment_0xm2m")
