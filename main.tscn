@@ -1,16 +1,42 @@
 [gd_scene format=3 uid="uid://cjpgrtf0sp5es"]
 
 [ext_resource type="PackedScene" uid="uid://b1goke7ynh554" path="res://balloon/balloon.tscn" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://bw815jrh7b5he" path="res://main.gd" id="1_1bvp3"]
 [ext_resource type="Resource" uid="uid://dn7m2hfgdykdg" path="res://game-dialog.dialogue" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://dggtmqfsvqtu7" path="res://check.gd" id="4_7mycd"]
+[ext_resource type="Script" uid="uid://cd3222nx3y3k5" path="res://addons/dialogue_manager/nodes/context/dialogue_state_context.gd" id="4_lquwl"]
 
 [sub_resource type="Environment" id="Environment_0xm2m"]
 
 [node name="Node3D" type="Node3D" unique_id=611634184]
+script = ExtResource("1_1bvp3")
 
-[node name="ExampleBalloon" parent="." unique_id=38036521 instance=ExtResource("1_0xm2m")]
+[node name="DialogueBalloon" parent="." unique_id=38036521 instance=ExtResource("1_0xm2m")]
 dialogue_resource = ExtResource("2_h2yge")
 start_from_cue = "start"
 auto_start = true
+
+[node name="Check" type="CanvasLayer" parent="." unique_id=789071753]
+visible = false
+script = ExtResource("4_7mycd")
+
+[node name="CenterContainer" type="CenterContainer" parent="Check" unique_id=570952309]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Check/CenterContainer" unique_id=1463317041]
+layout_mode = 2
+
+[node name="SuccessButton" type="Button" parent="Check/CenterContainer/VBoxContainer" unique_id=393290871]
+layout_mode = 2
+text = "Success"
+
+[node name="FailureButton" type="Button" parent="Check/CenterContainer/VBoxContainer" unique_id=445207262]
+layout_mode = 2
+text = "Failure"
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1957942783]
 
@@ -22,3 +48,12 @@ environment = SubResource("Environment_0xm2m")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1762028113]
 transform = Transform3D(1, 0, 0, 0, 0.9527684, 0.3036977, 0, -0.3036977, 0.9527684, -0.46472985, 1.4400984, 1.9549437)
+
+[node name="DialogueStateContext" type="Node" parent="." unique_id=894281574 node_paths=PackedStringArray("target")]
+script = ExtResource("4_lquwl")
+alias = "main"
+target = NodePath("..")
+metadata/_custom_type_script = "uid://cd3222nx3y3k5"
+
+[connection signal="pressed" from="Check/CenterContainer/VBoxContainer/SuccessButton" to="Check" method="_on_success_button_pressed"]
+[connection signal="pressed" from="Check/CenterContainer/VBoxContainer/FailureButton" to="Check" method="_on_failure_button_pressed"]
