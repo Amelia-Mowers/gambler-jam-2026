@@ -11,9 +11,19 @@ Narrator: Here is a cube.
 		Narrator: Boo, you failed
 - [if false /] Test disabled 
 - [if false /] Test disabled and hidden [#hide_if=true]
+- Alternate Camera Test
+	=> cube_alt
 - Move to Cylinder 
 	=> cylinder
 => cube
+
+~ cube_alt
+$> main.move_camera("alt")
+Narrator: Here is a cube from another perspective!
+- Thats cool
+	Narrator: IKR?
+- I hate it, go back => cube
+=> cube_alt
 
 ~ cylinder
 $> main.move_location("cylinder_test")

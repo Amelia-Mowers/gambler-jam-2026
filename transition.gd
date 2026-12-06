@@ -11,7 +11,6 @@ var fade_time_sec = 0.5
 func fade_in_start():
 	fading = true
 	fading_in = true
-	print(fading)
 
 func fade_out_start():
 	fading = true

@@ -1,5 +1,7 @@
 extends Node3D
 
+var current_location = ""
+
 func check() -> bool:
 	%DialogueBalloon.hide()
 	%Check.show()
@@ -13,18 +15,31 @@ func check() -> bool:
 	return result
 
 func move_location(name: String):
+	if current_location == name:
+		move_camera("start")
+		return
+		
 	var new_scene = load("res://locations/" + name + ".tscn").instantiate()
 	
 	%DialogueBalloon.hide()
 	%Transition.fade_out_start()
 	await %Transition.fade_out_finished
 	
-	for n in %Location.get_children():
+	for n in %LocationContainer.get_children():
 		n.queue_free()
-	
-	%Location.add_child(new_scene)
+
+	%LocationContainer.add_child(new_scene)
+	current_location = name
 	
 	%Transition.fade_in_start()
 	await %Transition.fade_in_finished
+	
+	%DialogueBalloon.show()
+	
+func move_camera(id: String):
+	%DialogueBalloon.hide()
+	
+	%LocationContainer.move_camera_start(id)
+	await %LocationContainer.move_camera_finished
 	
 	%DialogueBalloon.show()

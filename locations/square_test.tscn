@@ -1,13 +1,28 @@
 [gd_scene format=3 uid="uid://ctn8deulj0g71"]
 
+[ext_resource type="Script" uid="uid://ccqtqfngdi6qq" path="res://locations/camera_location.gd" id="1_c5uao"]
+
 [sub_resource type="Environment" id="Environment_0xm2m"]
 
-[node name="SquareTest" type="Node3D" unique_id=1681704568]
-
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1713483229]
+[node name="Location" type="Node3D" unique_id=1681704568]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1701258238]
 transform = Transform3D(0.7071068, -0.18301271, 0.6830127, 0, 0.9659259, 0.25881907, -0.7071068, -0.18301271, 0.6830127, 1.5, 1, 1.5)
+current = true
+
+[node name="CameraLocations" type="Node3D" parent="." unique_id=2078476534]
+
+[node name="Start" type="Camera3D" parent="CameraLocations" unique_id=204190597]
+transform = Transform3D(0.70710677, -0.18301272, 0.68301266, 0, 0.9659258, 0.25881907, -0.70710677, -0.18301272, 0.68301266, 1.5, 1, 1.5)
+script = ExtResource("1_c5uao")
+id = "start"
+
+[node name="Alternate" type="Camera3D" parent="CameraLocations" unique_id=748779182]
+transform = Transform3D(0.7071068, 0.1830127, -0.6830127, 0, 0.9659258, 0.25881904, 0.7071068, -0.1830127, 0.6830127, -1.5, 1, 1.5)
+script = ExtResource("1_c5uao")
+id = "alt"
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1713483229]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1563706330]
 environment = SubResource("Environment_0xm2m")
