@@ -14,5 +14,4 @@ Nathan: Here are some choices.
 	$> main.move_location("cylinder_test")
 - Move to Cube 
 	$> main.move_location("square_test")
-Nathan: For more information see the online documentation.
 => start
