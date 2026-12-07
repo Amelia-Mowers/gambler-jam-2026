@@ -2,7 +2,7 @@
 ~ cube
 $> main.move_location("square_test")
 Narrator: Here is a cube.
-- First one
+- First option
 	Narrator: You picked the first one.
 - Check Test
 	if main.check()
@@ -28,9 +28,19 @@ Narrator: Here is a cube from another perspective!
 ~ cylinder
 $> main.move_location("cylinder_test")
 Narrator: Here is a cylinder.
-- Move to Cube 
-	=> cube
+- Repeat that?
+	Narrator: Ok!
+- Another perspective => cylinder_alt
+- Move to Cube => cube
 => cylinder
+
+~ cylinder_alt
+$> main.move_camera("alt")
+Narrator: Here is a cylinder from another perspective!
+- Thats cool
+	Narrator: IKR?
+- I hate it, go back => cylinder
+=> cylinder_alt
 
 
 

@@ -26,6 +26,7 @@ func move_location(id: String):
 	await %Transition.fade_out_finished
 	
 	for n in %LocationContainer.get_children():
+		%LocationContainer.remove_child(n)
 		n.queue_free()
 
 	%LocationContainer.add_child(new_scene)
