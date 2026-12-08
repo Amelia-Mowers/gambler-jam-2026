@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bpoiwb2df0s0a"
+path="res://.godot/imported/a1-MainTheme-NoDrums.mp3-7f471a0dc7cabfe19f39428f50525a9b.mp3str"
+
+[deps]
+
+source_file="res://Sound/1. Main/a1-MainTheme-NoDrums.mp3"
+dest_files=["res://.godot/imported/a1-MainTheme-NoDrums.mp3-7f471a0dc7cabfe19f39428f50525a9b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

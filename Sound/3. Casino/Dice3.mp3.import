@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bkk418smjvr75"
+path="res://.godot/imported/Dice3.mp3-0a376ac734f4e4cf76e322a2bf020636.mp3str"
+
+[deps]
+
+source_file="res://Sound/3. Casino/Dice3.mp3"
+dest_files=["res://.godot/imported/Dice3.mp3-0a376ac734f4e4cf76e322a2bf020636.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

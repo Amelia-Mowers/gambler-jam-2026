@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b7juknwjv38ku"
+path="res://.godot/imported/a2-MainTheme-WithDrums.mp3-4974442bd8cf9ca4f25240c376a7b7d8.mp3str"
+
+[deps]
+
+source_file="res://Sound/1. Main/a2-MainTheme-WithDrums.mp3"
+dest_files=["res://.godot/imported/a2-MainTheme-WithDrums.mp3-4974442bd8cf9ca4f25240c376a7b7d8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
