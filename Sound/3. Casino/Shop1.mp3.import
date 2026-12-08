@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dkh8hfwoai4ok"
+path="res://.godot/imported/Shop1.mp3-e8ef01f6c8a0676395a5fce75b80e3f3.mp3str"
+
+[deps]
+
+source_file="res://Sound/3. Casino/Shop1.mp3"
+dest_files=["res://.godot/imported/Shop1.mp3-e8ef01f6c8a0676395a5fce75b80e3f3.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,6 +1,6 @@
 ~ start
 ~ limbo
-$> main.move_location("void")
+$> main.move_location("claires_test")
 Archon: It's empty, I'm cold.
 Archon: There's a light.
 - [if false /] Freeze then
