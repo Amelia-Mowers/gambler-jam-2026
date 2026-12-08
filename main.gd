@@ -2,6 +2,23 @@ extends Node3D
 
 var current_location = ""
 
+enum Keys {
+	GLUTTONY,
+	HERESY,
+	VIOLENCE
+}
+var aquired_keys: Array[Keys] = []
+
+func locked(reqs: Array) -> bool:
+	var out = false
+	for r in reqs:
+		if not aquired_keys.has(r):
+			out = true
+	return out
+
+func add_key(key: Keys):
+	aquired_keys.append(key)
+
 func check() -> bool:
 	%DialogueBalloon.hide()
 	%Check.show()

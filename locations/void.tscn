@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://sg2l7tpk0em7"]
+
+[ext_resource type="Script" uid="uid://ccqtqfngdi6qq" path="res://locations/camera_location.gd" id="1_l8p5o"]
+
+[sub_resource type="Environment" id="Environment_0xm2m"]
+background_mode = 1
+
+[node name="Location" type="Node3D" unique_id=1681704568]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1701258238]
+transform = Transform3D(0.70710677, -0.18301274, 0.68301266, 0, 0.9659258, 0.2588191, -0.70710677, -0.18301274, 0.68301266, 1.5, 1, 1.5)
+
+[node name="CameraLocations" type="Node3D" parent="." unique_id=1965705323]
+
+[node name="Start" type="Camera3D" parent="CameraLocations" unique_id=1407747126]
+transform = Transform3D(0.70710677, -0.18301272, 0.68301266, 0, 0.9659258, 0.25881907, -0.70710677, -0.18301272, 0.68301266, 1.5, 1, 1.5)
+script = ExtResource("1_l8p5o")
+id = "start"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1563706330]
+environment = SubResource("Environment_0xm2m")

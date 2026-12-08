@@ -1,4 +1,67 @@
 ~ start
+~ limbo
+$> main.move_location("void")
+Archon: It's empty, I'm cold.
+Archon: There's a light.
+- [if false /] Freeze then
+- Go towards the light => greed_start
+=> limbo
+
+~ greed_start
+$> main.move_location("void")
+Archon: What a cacophany of colors! A palace of sin! One bolster me.
+- [if false /] Focus idiot
+- I believe in you!
+~ greed
+Archon: Aghast! My path splits! What confunction is this?
+- [if false /] "confunction"?
+- Follow your gut => gluttony
+- Follow your faith => heresy
+- Follow your passion => violence
+- Check the elevators => greed_elevators
+=> greed 
+
+~ greed_elevators
+if main.locked([Keys.GLUTTONY, Keys.HERESY, Keys.VIOLENCE, Keys.TARDINESS])
+	Archon: It is locked, by this place and it's many hells. We need the keys.
+	- Go back => greed
+else
+	Archon: The path foward opens, I am coming for you love!
+	- [if false /] Cool it dude
+	- Come to me! Ascend! => treachery
+	- Wait! Prepare more first! => greed
+
+
+~ gluttony
+$> main.move_location("void")
+Archon: description
+- choice
+=> gluttony 
+
+~ heresy
+$> main.move_location("void")
+Archon: description
+- choice
+=> heresy 
+
+~ violence
+$> main.move_location("void")
+Archon: description
+- choice
+=> violence 
+
+~ treachery
+$> main.move_location("void")
+Archon: description
+- choice
+=> treachery 
+
+~ paradise
+$> main.move_location("void")
+Archon: description
+- choice
+=> paradise 
+
 ~ cube
 $> main.move_location("square_test")
 Narrator: Here is a cube.
