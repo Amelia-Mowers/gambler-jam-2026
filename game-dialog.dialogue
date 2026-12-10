@@ -1,17 +1,65 @@
 ~ start
-~ limbo
+~ limbo_start
+# Basically the introduction to the Archon and the Beloved, emphasizes the fact it is a conversation and you are speaking for the beloved
 $> main.move_location("claires_test")
-Archon: It's empty, I'm cold.
-Archon: There's a light.
+Archon: I am beset on all sides by the precipice of oblivion. And it's cold.
 - [if false /] Freeze then
-- Go towards the light => greed_start
+- I believe in you
+Archon: My Beloved, once I find you I will save you, and thrust your captor into the deepest pits of his dominion.
+- [if false /] Focus idiot
+- Focus my love
+~ limbo
+# Some basic exploration and choice
+Archon: There's a light. // and other stuff
+- Go towards the light => treachery_intro
+- // Explore X
+	Archon: // interaction
 => limbo
+
+~ treachery_intro
+## Basically the intro to The Nemesis, introduces the voyeur and the check mechanic
+$> main.move_location("void")
+The Nemesis: Has the great hero escaped the parking lot?
+- [if false /] Barely
+- Why let us talk? We will defeat you!
+The Nemesis: What and let you get bored? That's when the really dangerous ideas happen.
+The Nemesis: See, all of us have our roles, and I am a humble entertainer.
+- [if false /] Encore
+- I am not entertained, you kidnapped me!
+The Nemesis: Even you have your role, damnsel. Though you are more limited than most, can you even speak freely?
+- [if false /] What do you mean?
+- [if false /] Potato
+- I can say whatever I want!
+The Nemesis: [speed=0.1] Mmmmhmmmm
+Archon: I have reached the gates!
+Archon: "Abandon all hope, ye who..." oh! Aren't you a handsome hound!
+The Nemesis: Oh, I forgot to feed him.
+Archon: Good boy, who wants head scratches?
+Archon: ... [i]which[/i] head?
+Archon: Back you beast! Remove thine teeth from my fore-limb!
+The Nemesis: So your boy-toy is going to die.
+The Nemesis: Let me offer an alternative.
+The Nemesis: See, fate in this place can run through specific rituals, specifically games of chance.
+The Nemesis: Maybe your hero will fare better under the dice than he currently is now?
+~ my_loins
+Archon: AHHHH, MY LOINS!
+- Gambling is wrong! => my_loins
+- I will do anything to save him!
+The Nemesis: Lets us play!
+if main.check() 
+	Archon: Triumph! Rest now noble beast.
+	The Nemesis: See! It's safe clean fun for the whole family!
+else
+	Archon: Thats... alot... of blood... 
+	The Nemesis: Heh, the man is a survivor, though I'm not sure he'll live through many more of those.
+The Nemesis: Enter! Coat check is to the left!
+=> greed_start 
 
 ~ greed_start
 $> main.move_location("void")
 Archon: What a cacophany of colors! A palace of sin! One bolster me.
-- [if false /] Focus idiot
-- I believe in you!
+- [if false /] //
+- //
 ~ greed
 Archon: Aghast! My path splits! What confunction is this?
 - [if false /] "confunction"?
@@ -22,7 +70,7 @@ Archon: Aghast! My path splits! What confunction is this?
 => greed 
 
 ~ greed_elevators
-if main.locked([Keys.GLUTTONY, Keys.HERESY, Keys.VIOLENCE, Keys.TARDINESS])
+if main.locked([Keys.GLUTTONY, Keys.HERESY, Keys.VIOLENCE])
 	Archon: It is locked, by this place and it's many hells. We need the keys.
 	- Go back => greed
 else
