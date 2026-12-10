@@ -23,12 +23,6 @@ extends CanvasLayer
 ## A sound player for voice lines (if they exist).
 @onready var audio_stream_player: AudioStreamPlayer = %AudioStreamPlayer
 
-var character_sounds = {
-	"Archon": preload("res://Sound/0. SFX/Talk Sfx/archon-talk.mp3"),
-	"Nemesis": preload("res://Sound/0. SFX/Talk Sfx/nemesis-talk.mp3"),
-	"Beloved": preload("res://Sound/0. SFX/Talk Sfx/beloved-talk.mp3")
-}
-
 ## Temporary game states
 var temporary_game_states: Array = []
 
@@ -224,11 +218,3 @@ func _on_responses_menu_response_selected(response: DialogueResponse) -> void:
 
 
 #endregion
-
-var current_character = "Archon"
-
-func _on_dialogue_label_spoke(letter: String, letter_index: int, speed: float) -> void:
-	if not letter in [".", ",", "!", "?", " "]:
-		audio_stream_player.stream = character_sounds[current_character]
-		audio_stream_player.pitch_scale = randf_range(0.9, 1.1)
-		audio_stream_player.play()
