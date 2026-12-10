@@ -50,16 +50,16 @@ if main.check()
 	Archon: Triumph! Rest now noble beast.
 	The Nemesis: See! It's safe clean fun for the whole family!
 else
-	Archon: Thats... alot... of blood... 
+	Archon: Thats... a lot... of blood... 
 	The Nemesis: Heh, the man is a survivor, though I'm not sure he'll live through many more of those.
 The Nemesis: Enter! Coat check is to the left!
 => greed_start 
 
 ~ greed_start
 $> main.move_location("void")
-Archon: What a cacophany of colors! A palace of sin! One bolster me.
-- [if false /] //
-- //
+Archon: What a cacophany of colors! A palace of sin! One, bolster me.
+#- [if false /] //
+#- //
 ~ greed
 Archon: Aghast! My path splits! What confunction is this?
 - [if false /] "confunction"?
@@ -81,6 +81,7 @@ else
 
 
 ~ gluttony
+# 
 $> main.move_location("void")
 Archon: description
 - choice
