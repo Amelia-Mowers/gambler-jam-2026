@@ -26,7 +26,7 @@ The Nemesis: What and let you get bored? That's when the really dangerous ideas 
 The Nemesis: See, all of us have our roles, and I am a humble entertainer.
 - [if false /] Encore
 - I am not entertained, you kidnapped me!
-The Nemesis: Even you have your role, damnsel. Though you are more limited than most, can you even speak freely?
+The Nemesis: Even you have your role, damsel. Though you are more limited than most, can you even speak freely?
 - [if false /] What do you mean?
 - [if false /] Potato
 - I can say whatever I want!
@@ -81,19 +81,37 @@ else
 
 
 ~ gluttony
-# 
+# Here we meet Beelzebub, lord of flies, though the place itself if clean and looks delicious, 
+# this is his domain, the challenge here is an eat off with him, Beelzebub has a Cajun accent
+# this is fun 
+# Damned good ribs
+# Boiling chedder and brocoli
+# pomegrante pairfet
 $> main.move_location("void")
 Archon: description
 - choice
 => gluttony 
 
 ~ heresy
+# A chapel to elvis, we meet "The King" the Archon must win a theological debate
+# here we expose more of the nature and contradiction of the one, 
+# The Kings theology is equal parts incoherent reference and liberatory
+# Hubris to be worshiped, hypocracy
+# First mover problem
+# Predestintion and judgement
 $> main.move_location("void")
 Archon: description
 - choice
 => heresy 
 
 ~ violence
+# A fighting ring here we see the Archon shine at what he's good at
+# The Archon walks in as a challenger to applause
+# Question of mercy and honor and spectacle
+# Challengers, best 2 out of 3:
+# The Strong Man, choice between direct prowess or a trick, most righteous
+# The Rogue, stoop to his level?
+# The Wretch, a pitiable thing, the Archon can forfeit and suceed, only if he beats the other two handidely
 $> main.move_location("void")
 Archon: description
 - choice
