@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bsquvwfa2iged"
+path="res://.godot/imported/Limbo.mp3-8efbcc52a9327b26f6edf7dea78fd8da.mp3str"
+
+[deps]
+
+source_file="res://Sound/2. Limbo/Limbo.mp3"
+dest_files=["res://.godot/imported/Limbo.mp3-8efbcc52a9327b26f6edf7dea78fd8da.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
