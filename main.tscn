@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://duip7dbbvfswl" path="res://check.tscn" id="4_7mycd"]
 [ext_resource type="Script" uid="uid://cd3222nx3y3k5" path="res://addons/dialogue_manager/nodes/context/dialogue_state_context.gd" id="4_lquwl"]
 [ext_resource type="Script" uid="uid://br24mxy7ewpy3" path="res://location.gd" id="7_272bh"]
-[ext_resource type="VideoStream" uid="uid://dxeljky6gof74" path="res://locations/limbo.ogv" id="8_5vw27"]
+[ext_resource type="VideoStream" uid="uid://cmxkfeqjr7uq5" path="res://locations/limbo1.ogv" id="8_5vw27"]
 
 [node name="Node3D" type="Node3D" unique_id=611634184]
 script = ExtResource("1_1bvp3")
