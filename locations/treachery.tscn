@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cpq7d1xotdsgo"]
+
+[ext_resource type="Script" uid="uid://ccqtqfngdi6qq" path="res://locations/camera_location.gd" id="2_4conw"]
+[ext_resource type="AudioStream" uid="uid://bpoiwb2df0s0a" path="res://Sound/1. Main/a1-MainTheme-NoDrums.mp3" id="3_aidqu"]
+
+[sub_resource type="Environment" id="Environment_0xm2m"]
+background_mode = 1
+
+[node name="Location" type="Node3D" unique_id=1681704568]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=375718469]
+layer = -1
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1701258238]
+transform = Transform3D(0.70710677, -0.18301274, 0.68301266, 0, 0.9659258, 0.2588191, -0.70710677, -0.18301274, 0.68301266, 1.5, 1, 1.5)
+
+[node name="CameraLocations" type="Node3D" parent="." unique_id=1965705323]
+
+[node name="Start" type="Camera3D" parent="CameraLocations" unique_id=1407747126]
+transform = Transform3D(0.70710677, -0.18301272, 0.68301266, 0, 0.9659258, 0.25881907, -0.70710677, -0.18301272, 0.68301266, 1.5, 1, 1.5)
+script = ExtResource("2_4conw")
+id = "start"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1563706330]
+environment = SubResource("Environment_0xm2m")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=804187911]
+stream = ExtResource("3_aidqu")
+volume_db = -15.659
+autoplay = true
+parameters/looping = true

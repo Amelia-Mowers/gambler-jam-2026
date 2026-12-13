@@ -39,6 +39,8 @@ enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg")
 [gui]
 
 common/show_focus_state_on_pointer_event=2
+theme/custom="uid://hmjwp18j0b73"
+theme/custom_font="uid://e87uih4b31hi"
 
 [internationalization]
 

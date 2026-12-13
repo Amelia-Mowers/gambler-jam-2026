@@ -18,7 +18,7 @@ Archon: There's a light. // and other stuff
 
 ~ treachery_intro
 ## Basically the intro to The Nemesis, introduces the voyeur and the check mechanic
-$> main.move_location("void")
+$> main.move_location("treachery")
 The Nemesis: Has the great hero escaped the parking lot?
 - [if false /] Barely
 - Why let us talk? We will defeat you!

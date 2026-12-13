@@ -2,6 +2,7 @@
 
 [ext_resource type="VideoStream" uid="uid://de7nj50l7gn5n" path="res://locations/limbo2.ogv" id="1_8yy8i"]
 [ext_resource type="Script" uid="uid://ccqtqfngdi6qq" path="res://locations/camera_location.gd" id="1_n5tka"]
+[ext_resource type="AudioStream" uid="uid://bsquvwfa2iged" path="res://Sound/2. Limbo/Limbo.mp3" id="3_eq6qr"]
 
 [sub_resource type="Environment" id="Environment_0xm2m"]
 background_mode = 1
@@ -33,3 +34,8 @@ id = "start"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1563706330]
 environment = SubResource("Environment_0xm2m")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=581191907]
+stream = ExtResource("3_eq6qr")
+autoplay = true
+parameters/looping = false
