@@ -9,9 +9,12 @@ var kept
 var roll_button
 
 func _enter_tree() -> void:
-	hand = get_node("CenterContainer/VBoxContainer/Hand")
-	kept = get_node("CenterContainer/VBoxContainer/Kept")
-	roll_button = get_node("CenterContainer/VBoxContainer/Buttons/RollButton")
+	hand = get_node("CenterContainer/VBoxContainer/VBoxContainer/Hand")
+	kept = get_node("CenterContainer/VBoxContainer/VBoxContainer/Kept")
+	roll_button = get_node("CenterContainer/VBoxContainer/VBoxContainer/Buttons/RollButton")
+	
+func _ready() -> void:
+	start()
 
 func start():
 	rolls = 2

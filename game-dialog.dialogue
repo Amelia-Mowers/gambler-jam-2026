@@ -18,7 +18,7 @@ Archon: There's a light. // and other stuff
 
 ~ treachery_intro
 ## Basically the intro to The Nemesis, introduces the voyeur and the check mechanic
-$> main.move_location("void")
+$> main.move_location("treachery")
 The Nemesis: Has the great hero escaped the parking lot?
 - [if false /] Barely
 - Why let us talk? We will defeat you!
@@ -56,16 +56,16 @@ The Nemesis: Enter! Coat check is to the left!
 => greed_start 
 
 ~ greed_start
-$> main.move_location("void")
+$> main.move_location("greed")
 Archon: What a cacophany of colors! A palace of sin! One, bolster me.
 #- [if false /] //
 #- //
 ~ greed
 Archon: Aghast! My path splits! What confunction is this?
 - [if false /] "confunction"?
-- Follow your gut => gluttony
-- Follow your faith => heresy
-- Follow your passion => violence
+- [if false /] Follow your gut => gluttony
+- [if false /] Follow your faith => heresy
+- [if false /] Follow your passion => violence
 - Check the elevators => greed_elevators
 => greed 
 

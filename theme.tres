@@ -1,0 +1,64 @@
+[gd_resource type="Theme" format=3 uid="uid://hmjwp18j0b73"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wvktn"]
+bg_color = Color(0, 0, 0, 0.84313726)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.54896253, 0.54896265, 0.54896235, 1)
+expand_margin_left = 10.0
+expand_margin_top = 6.0
+expand_margin_right = 10.0
+expand_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cjfk0"]
+bg_color = Color(0, 0, 0, 0.84313726)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9209947, 0.92099464, 0.9209944, 1)
+expand_margin_left = 10.0
+expand_margin_top = 6.0
+expand_margin_right = 10.0
+expand_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vj6dk"]
+bg_color = Color(0, 0, 0, 0.84313726)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9209947, 0.92099464, 0.9209944, 1)
+expand_margin_left = 10.0
+expand_margin_top = 6.0
+expand_margin_right = 10.0
+expand_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e1x85"]
+bg_color = Color(0, 0, 0, 0.84313726)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+expand_margin_left = 10.0
+expand_margin_top = 6.0
+expand_margin_right = 10.0
+expand_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xu1yb"]
+bg_color = Color(0, 0, 0, 0.84313726)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[resource]
+default_font_size = 26
+Button/styles/disabled = SubResource("StyleBoxFlat_wvktn")
+Button/styles/focus = SubResource("StyleBoxFlat_cjfk0")
+Button/styles/hover = SubResource("StyleBoxFlat_vj6dk")
+Button/styles/normal = SubResource("StyleBoxFlat_e1x85")
+Panel/styles/panel = SubResource("StyleBoxFlat_xu1yb")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_xu1yb")
