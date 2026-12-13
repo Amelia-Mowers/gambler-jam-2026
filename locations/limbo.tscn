@@ -19,6 +19,7 @@ grow_horizontal = 2
 grow_vertical = 2
 stream = ExtResource("1_8yy8i")
 autoplay = true
+expand = true
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1701258238]
 transform = Transform3D(0.70710677, -0.18301274, 0.68301266, 0, 0.9659258, 0.2588191, -0.70710677, -0.18301274, 0.68301266, 1.5, 1, 1.5)

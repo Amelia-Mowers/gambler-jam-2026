@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://fxfvr4konlns"]
+
+[ext_resource type="Texture2D" uid="uid://kkinrnf2wi2g" path="res://locations/casinoproper.png" id="1_iaisi"]
+[ext_resource type="Script" uid="uid://ccqtqfngdi6qq" path="res://locations/camera_location.gd" id="2_u4cr7"]
+
+[sub_resource type="Environment" id="Environment_0xm2m"]
+background_mode = 1
+
+[node name="Location" type="Node3D" unique_id=1681704568]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=375718469]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=352771508]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_iaisi")
+expand_mode = 5
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1701258238]
+transform = Transform3D(0.70710677, -0.18301274, 0.68301266, 0, 0.9659258, 0.2588191, -0.70710677, -0.18301274, 0.68301266, 1.5, 1, 1.5)
+
+[node name="CameraLocations" type="Node3D" parent="." unique_id=1965705323]
+
+[node name="Start" type="Camera3D" parent="CameraLocations" unique_id=1407747126]
+transform = Transform3D(0.70710677, -0.18301272, 0.68301266, 0, 0.9659258, 0.25881907, -0.70710677, -0.18301272, 0.68301266, 1.5, 1, 1.5)
+script = ExtResource("2_u4cr7")
+id = "start"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1563706330]
+environment = SubResource("Environment_0xm2m")
