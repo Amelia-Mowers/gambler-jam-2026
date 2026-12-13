@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://r4tb8m5iimtw" path="res://balloon/talk_fx.gd" id="4_t01tp"]
 [ext_resource type="AudioStream" uid="uid://bs0at5ukya4hx" path="res://Sound/0. SFX/Talk Sfx/archon-talk.mp3" id="5_5n8ep"]
 [ext_resource type="AudioStream" uid="uid://d4kccbkei1pa3" path="res://Sound/0. SFX/Talk Sfx/nemesis-talk.mp3" id="6_2rviv"]
+[ext_resource type="AudioStream" uid="uid://bu2qogn5tudgr" path="res://Sound/0. SFX/Talk Sfx/beloved-talk.mp3" id="7_cwey4"]
 
 [sub_resource type="Animation" id="Animation_nlsx6"]
 length = 0.001
@@ -152,6 +153,7 @@ stream = ExtResource("5_5n8ep")
 script = ExtResource("4_t01tp")
 voice_map = Dictionary[String, Resource]({
 "Archon": ExtResource("5_5n8ep"),
+"Child": ExtResource("7_cwey4"),
 "The Nemesis": ExtResource("6_2rviv")
 })
 

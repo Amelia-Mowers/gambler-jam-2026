@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cpq7d1xotdsgo"]
 
+[ext_resource type="Texture2D" uid="uid://dpilcr7uoal2q" path="res://locations/casinopenthouse.png" id="1_aidqu"]
 [ext_resource type="Script" uid="uid://ccqtqfngdi6qq" path="res://locations/camera_location.gd" id="2_4conw"]
 [ext_resource type="AudioStream" uid="uid://bpoiwb2df0s0a" path="res://Sound/1. Main/a1-MainTheme-NoDrums.mp3" id="3_aidqu"]
 
@@ -10,6 +11,15 @@ background_mode = 1
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=375718469]
 layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1485916062]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_aidqu")
+expand_mode = 5
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1701258238]
 transform = Transform3D(0.70710677, -0.18301274, 0.68301266, 0, 0.9659258, 0.2588191, -0.70710677, -0.18301274, 0.68301266, 1.5, 1, 1.5)

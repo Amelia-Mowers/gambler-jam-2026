@@ -61,3 +61,9 @@ func move_camera(id: String):
 	await %LocationContainer.move_camera_finished
 	
 	%DialogueBalloon.show()
+	
+func credits():
+	%DialogueBalloon.hide()
+	%Credits.show()
+	
+	
