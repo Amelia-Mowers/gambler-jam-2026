@@ -1,7 +1,7 @@
 ~ start
 ~ limbo_start
 # Basically the introduction to the Archon and the Beloved, emphasizes the fact it is a conversation and you are speaking for the beloved
-$> main.move_location("claires_test")
+$> main.move_location("limbo")
 Archon: I am beset on all sides by the precipice of oblivion. And it's cold.
 - [if false /] Freeze then
 - I believe in you

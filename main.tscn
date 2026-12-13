@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://duip7dbbvfswl" path="res://check.tscn" id="4_7mycd"]
 [ext_resource type="Script" uid="uid://cd3222nx3y3k5" path="res://addons/dialogue_manager/nodes/context/dialogue_state_context.gd" id="4_lquwl"]
 [ext_resource type="Script" uid="uid://br24mxy7ewpy3" path="res://location.gd" id="7_272bh"]
-[ext_resource type="VideoStream" uid="uid://de7nj50l7gn5n" path="res://locations/limbo2.ogv" id="8_5vw27"]
 
 [node name="Node3D" type="Node3D" unique_id=611634184]
 script = ExtResource("1_1bvp3")
@@ -45,13 +44,5 @@ metadata/_custom_type_script = "uid://cd3222nx3y3k5"
 [node name="LocationContainer" type="Node3D" parent="." unique_id=2052582760]
 unique_name_in_owner = true
 script = ExtResource("7_272bh")
-
-[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1682029346]
-offset_left = -923.0
-offset_top = -516.0
-offset_right = 997.0
-offset_bottom = 564.0
-stream = ExtResource("8_5vw27")
-autoplay = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1904228013]
